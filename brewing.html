@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Bean Boutique | Brewing Equipment – Master Your Brew</title>
+    <link href="./img/logo.png" rel="icon" type="image/png" sizes="32x32">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    
+</head>
+<body>
+
+  <!-- nav bar -->
+ <header>
+        <nav class="navbar">
+            <div class="logo">
+                <img src="./img/logo.png" alt="logo">
+                <a href="index.html">COFFEE HEAVEN</a>
+            </div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="coffee.html">Coffee Selection</a></li>
+                <li><a href="brewing.html">Brewing Equipment</a></li>
+                <li><a href="events.html">Events and Workshops</a></li>
+                <li><a href="cart.html">Cart <span id="cart-count" class="cart-badge">0</span></a></li>
+                <li><a href="offers.html">Special offers and Subscriptions</a></li>
+            </ul>
+            <div class="hamburger" onclick="toggleMenu()">☰</div>
+        </nav>
+    </header>
+<section class="page-hero">
+    <h1>Master Your Brew</h1>
+    <p>Professional grade equipment for the perfect extraction. Add to cart & elevate your coffee ritual.</p>
+</section>
+
+<div class="equipment-grid" id="equipGrid">
+    <!-- Equipment cards will be dynamically rendered by script.js -->
+</div>
+
+<footer class="main-footer">
+    <div class="footer-container">
+        <div class="footer-section">
+            <h2>Contact Us</h2>
+            <p>📍 123 Coffee Lane, Yangon</p>
+            <p>📞 +95 9 123 456 789</p>
+            <p>✉️ hello@beanboutique.com</p>
+        </div>
+        <div class="footer-section">
+            <h2>Community Reviews</h2>
+            <p>"Best gear selection! My espresso has never been better."</p>
+            <span>- Coffee Enthusiast</span>
+        </div>
+        <div class="footer-section">
+            <h2>Join the Club</h2>
+            <form class="subscribe-form" id="footerSubscribe">
+                <input type="email" id="subscriberEmail" placeholder="Your Email Address" required>
+                <button type="submit" class="btn-subscribe">Subscribe Now</button>
+            </form>
+            <div id="subscriptionReply" class="reply-box" style="display: none;">✨ Welcome to the club!</div>
+        </div>
+        <div class="footer-section">
+            <h2>Follow Us</h2>
+            <div id="social-feed">
+                <!-- Social Media Plugin: Simple Instagram Feed -->
+                    <iframe src="https://www.instagram.com/p/Cxample/embed/" width="600" height="450" style="border:none;" overflow="hidden" background:"transparent" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>© 2025 Bean Boutique | Designed for Academic Project</p>
+    </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

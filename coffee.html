@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Bean Boutique | Premium Coffee Selection</title>
+    <link href="./img/logo.png" rel="icon" type="image/png" sizes="32x32">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- nav bar -->
+ <header>
+        <nav class="navbar">
+            <div class="logo">
+                <img src="./img/logo.png" alt="logo">
+                <a href="index.html">COFFEE HEAVEN</a>
+            </div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="coffee.html">Coffee Selection</a></li>
+                <li><a href="brewing.html">Brewing Equipment</a></li>
+                <li><a href="events.html">Events and Workshops</a></li>
+                <li><a href="cart.html">Cart <span id="cart-count" class="cart-badge">0</span></a></li>
+                <li><a href="offers.html">Special offers and Subscriptions</a></li>
+            </ul>
+            <div class="hamburger" onclick="toggleMenu()">☰</div>
+        </nav>
+    </header>
+
+<!-- Seasonal Special Section -->
+<section class="special-items">
+    <div class="special-container">
+        <div class="special-text-area">
+            <span class="badge"><i class="fas fa-leaf"></i> Seasonal Special</span>
+            <h1>Experience the Perfect Coffee Moment</h1>
+            <p>Indulge in rich flavors crafted to perfection. Our signature Mocha blend combines premium cocoa with roasted Arabica beans — pure aromatic heaven.</p>
+            <button class="btn-main" onclick="document.getElementById('catalog').scrollIntoView({behavior:'smooth'})">Discover Collection <i class="fas fa-arrow-right"></i></button>
+        </div>
+        <div class="special-image-wrapper">
+            <div class="image-bg-blob"></div>
+            <img src="./img/mocha_coffee.png" alt="Mocha Coffee" class="floating-mocha">
+        </div>
+    </div>
+</section>
+
+<!-- Special Editions Slider -->
+<section class="slider-section">
+    <div class="slider-title"><i class="fas fa-crown"></i><span>Special Editions</span></div>
+    <div class="swiper specialSwiper">
+        <div class="swiper-wrapper">
+            <div class="swiper-slide"><img src="./img/mocha_coffee.png" alt="Signature Mocha"><div class="slide-info"><h2>Signature Mocha</h2><p>Limited Edition</p></div></div>
+            <div class="swiper-slide"><img src="./img/Iced-Caramel-Latte.jpg" alt="Iced Caramel Latte"><div class="slide-info"><h2>Iced Caramel Latte</h2><p>New Arrival</p></div></div>
+            <div class="swiper-slide"><img src="./img/hazelnut_dream.jpg" alt="Hazelnut Dream"><div class="slide-info"><h2>Hazelnut Dream</h2><p>Winter Special</p></div></div>
+            <div class="swiper-slide"><img src="./img/dark_roast.jpg" alt="Dark Roast"><div class="slide-info"><h2>Dark Roast Reserve</h2><p>Intense & bold</p></div></div>
+        </div>
+        <div class="swiper-pagination"></div>
+    </div>
+</section>
+
+<!-- Hot Items Swiper -->
+<section class="slider-section">
+    <div class="slider-title"><i class="fas fa-fire"></i><span>Customer Favorites</span></div>
+    <div class="swiper hotSwiper">
+        <div class="swiper-wrapper">
+            <div class="swiper-slide"><img src="./img/espresso.jpg" alt="Pure Espresso"><div class="slide-info"><h2>Pure Espresso</h2><p>#1 Best Seller</p></div></div>
+            <div class="swiper-slide"><img src="./img/valvet_latte.jpg" alt="Velvet Latte"><div class="slide-info"><h2>Velvet Latte</h2><p>Creamy microfoam</p></div></div>
+            <div class="swiper-slide"><img src="./img/caramel_macchoiato.jpg" alt="Caramel Macchiato"><div class="slide-info"><h2>Caramel Macchiato</h2><p>Sweet & bold</p></div></div>
+            <div class="swiper-slide"><img src="./img/mocha_coffee.png" alt="Mocha Latte"><div class="slide-info"><h2>Mocha coffee</h2><p>Chocolate twist</p></div></div>
+        </div>
+        <div class="swiper-button-next"></div>
+        <div class="swiper-button-prev"></div>
+    </div>
+</section>
+
+<!-- Search & Filter -->
+<div class="search-filter-section">
+    <div class="search-wrapper">
+        <div class="search-box"><i class="fas fa-search"></i><input type="text" id="searchInput" placeholder="Search by name, origin, tasting notes..."></div>
+        <div class="filter-buttons">
+            <button class="filter-btn active" data-filter="all">All Coffees</button>
+            <button class="filter-btn" data-filter="blend">Unique Blends</button>
+            <button class="filter-btn" data-filter="single">Single Origin</button>
+            <button class="filter-btn" data-filter="espresso">Espresso Blend</button>
+        </div>
+        <div class="results-count" id="resultsCount">Showing 0 products</div>
+    </div>
+</div>
+
+<!-- Main Catalogue -->
+<div class="catalog-section" id="catalog">
+    <div class="product-grid" id="productGrid"></div>
+</div>
+
+<footer class="main-footer">
+    <div class="footer-container">
+        <div class="footer-section"><h3>Contact Us</h3><p>📍 123 Coffee Lane, Yangon<br>📞 +95 9 123 456 789<br>✉️ hello@beanboutique.com</p></div>
+        <div class="footer-section"><h3>Community Reviews</h3><p>"Best beans in the city! The atmosphere is unmatched."<br><span>- Happy Customer</span></p></div>
+        <div class="footer-section"><h3>Join the Club</h3><form class="subscribe-form" id="footerSubscribe"><input type="email" id="subscriberEmail" placeholder="Your Email Address"><button type="submit" class="btn-subscribe">Subscribe Now</button></form><div id="subscriptionReply" class="reply-box" style="display:none;">✨ Welcome to the club!</div></div>
+        <div class="footer-section">
+            <h3>Follow Us</h3>
+            <div id="social-feed">
+                <!-- Social Media Plugin: Simple Instagram Feed -->
+                    <iframe src="https://www.instagram.com/p/Cxample/embed/" width="600" height="450" style="border:none;" overflow="hidden" background:"transparent" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+        </div>
+    </div>
+    <div class="footer-bottom"><p>© 2025 Bean Boutique | Designed for Academic Project</p></div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

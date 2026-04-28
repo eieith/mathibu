@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bean Boutique | Special Offers & Subscriptions</title>
+    <link href="./img/logo.png" rel="icon" type="image/png" sizes="32x32">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- nav bar -->
+ <header>
+        <nav class="navbar">
+            <div class="logo">
+                <img src="./img/logo.png" alt="logo">
+                <a href="index.html">COFFEE HEAVEN</a>
+            </div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="coffee.html">Coffee Selection</a></li>
+                <li><a href="brewing.html">Brewing Equipment</a></li>
+                <li><a href="events.html">Events and Workshops</a></li>
+                <li><a href="cart.html">Cart <span id="cart-count" class="cart-badge">0</span></a></li>
+                <li><a href="offers.html">Special offers and Subscriptions</a></li>
+            </ul>
+            <div class="hamburger" onclick="toggleMenu()">☰</div>
+        </nav>
+    </header>
+<section class="page-hero">
+    <h1>Special Perks & Subscriptions</h1>
+    <p>Save more, drink better. Exclusive rewards for our community.</p>
+</section>
+
+<!-- Offer Cards -->
+<div class="offer-grid">
+    <div class="offer-card">
+        <span class="badge-offer"><i class="fas fa-graduation-cap"></i> Student Discount</span>
+        <h2>15% OFF</h2>
+        <p>Fuel your study session. Just show your student ID at the counter.</p>
+        <button class="btn-main" onclick="showPromoCode('STUDENT15')">Get Code</button>
+    </div>
+    <div class="offer-card">
+        <span class="badge-offer"><i class="fas fa-birthday-cake"></i> Birthday Special</span>
+        <h2>Free Pastry</h2>
+        <p>Born this month? Celebrate with a free pastry of your choice!</p>
+        <button class="btn-main" onclick="showPromoCode('HBD-HAVEN')">Claim Gift</button>
+    </div>
+    <div class="offer-card">
+        <span class="badge-offer"><i class="fas fa-heart"></i> Senior Citizens</span>
+        <h2>60+ RATES</h2>
+        <p>Special morning rates for our cherished 60+ community members.</p>
+        <button class="btn-main" onclick="showPromoCode('SILVER-BREW')">View Rates</button>
+    </div>
+</div>
+
+<!-- Offer Validation & Recording Section -->
+<div class="offer-validation-section">
+    <div class="validation-header">
+        <i class="fas fa-clipboard-list"></i>
+        <h2>🎫 Validate & Record Your Offer</h2>
+    </div>
+    <p>Enter your promo code and details to check validity. Each validated offer is recorded in your history.</p>
+    
+    <form id="offerValidationForm">
+        <div class="form-group">
+            <label><i class="fas fa-tag"></i> Promo Code</label>
+            <input type="text" id="promoCodeInput" placeholder="e.g., STUDENT15, HBD-HAVEN, SILVER-BREW">
+        </div>
+        <div class="form-group">
+            <label><i class="fas fa-user"></i> Your Name</label>
+            <input type="text" id="userNameInput" placeholder="Full name" required>
+        </div>
+        <div class="form-group">
+            <label><i class="fas fa-envelope"></i> Email Address</label>
+            <input type="email" id="userEmailInput" placeholder="name@example.com" required>
+        </div>
+        <div class="validation-actions">
+            <button type="button" class="btn-check" id="validateOfferBtn">Validate & Record</button>
+            <button type="button" class="btn-reset" id="clearRecordsBtn">Clear History</button>
+        </div>
+    </form>
+    
+    <div class="offer-record-box">
+        <h3><i class="fas fa-history"></i> Validated Offers History</h3>
+        <div id="recordListContainer" class="record-list">
+            <!-- dynamically filled by script.js -->
+        </div>
+    </div>
+</div>
+
+<h2 style="text-align: center; margin-top: 2rem;"><i class="fas fa-box"></i> Coffee Subscriptions</h2>
+<div class="offer-grid">
+    <div class="offer-card">
+        <h2>Explorer</h2>
+        <div class="offer-price">$19<span style="font-size: 1rem;">/mo</span></div>
+        <ul>
+            <li><i class="fas fa-check"></i> 1 bag (12oz) per month</li>
+            <li><i class="fas fa-check"></i> Free shipping</li>
+            <li><i class="fas fa-check"></i> Rotating single-origin</li>
+        </ul>
+        <button class="btn-main" onclick="selectSubscription('Explorer')">Subscribe</button>
+    </div>
+    <div class="offer-card">
+        <h2>Connoisseur</h2>
+        <div class="offer-price">$34<span>/mo</span></div>
+        <ul>
+            <li><i class="fas fa-check"></i> 2 bags (12oz each)</li>
+            <li><i class="fas fa-check"></i> Exclusive brewing guide</li>
+            <li><i class="fas fa-check"></i> 20% off gear</li>
+        </ul>
+        <button class="btn-main" onclick="selectSubscription('Connoisseur')">Subscribe</button>
+    </div>
+    <div class="offer-card">
+        <h2>Family Roast</h2>
+        <div class="offer-price">$49<span>/mo</span></div>
+        <ul>
+            <li><i class="fas fa-check"></i> 4 bags (bulk savings)</li>
+            <li><i class="fas fa-check"></i> Early access to events</li>
+            <li><i class="fas fa-check"></i> Free grinder cleaning kit</li>
+        </ul>
+        <button class="btn-main" onclick="selectSubscription('Family Roast')">Subscribe</button>
+    </div>
+</div>
+
+<footer class="main-footer">
+    <div class="footer-container">
+        <div class="footer-section">
+            <h2>Contact Us</h2>
+            <p>📍 123 Coffee Lane, Yangon</p>
+            <p>📞 +95 9 123 456 789</p>
+            <p>✉️ hello@beanboutique.com</p>
+        </div>
+        <div class="footer-section">
+            <h2>Community Reviews</h2>
+            <p>"The subscription is amazing! Fresh coffee every month."</p>
+            <span>- Loyal Subscriber</span>
+        </div>
+        <div class="footer-section">
+            <h2>Join the Club</h2>
+            <form class="subscribe-form" id="footerSubscribe">
+                <input type="email" id="subscriberEmail" placeholder="Your Email Address" required>
+                <button type="submit" class="btn-subscribe">Subscribe Now</button>
+            </form>
+            <div id="subscriptionReply" class="reply-box" style="display: none;">✨ Welcome to the club!</div>
+        </div>
+        <div class="footer-section">
+            <h2>Follow Us</h2>
+            <div id="social-feed">
+                <!-- Social Media Plugin: Simple Instagram Feed -->
+                    <iframe src="https://www.instagram.com/p/Cxample/embed/" width="600" height="450" style="border:none;" overflow="hidden" background:"transparent" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>© 2025 Bean Boutique | Designed for Academic Project</p>
+    </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

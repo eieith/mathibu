@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>cafe</title>
+    <link href="./img/logo.png" rel="icon" type="image/png" sizes="32x32">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- nav bar -->
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+                <img src="./img/logo.png" alt="logo">
+                <a href="index.html">COFFEE HEAVEN</a>
+            </div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="coffee.html">Coffee Selection</a></li>
+                <li><a href="brewing.html">Brewing Equipment</a></li>
+                <li><a href="events.html">Events and Workshops</a></li>
+                <li><a href="cart.html">Cart <span id="cart-count" class="cart-badge"></span></a></li>
+                <li><a href="offers.html">Special offers and Subscriptions</a></li>
+            </ul>
+            <div class="hamburger" onclick="toggleMenu()">☰</div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <main class="hero">
+        <div class="content-container">
+            <div class="section-title">
+                <h1>Fresh Coffee, Full Heart</h1>
+                <p class="hero-description">
+                    Experience the art of slow-roasted beans and velvety foam. From our doorstep to your hands, 
+                    every cup is brewed with a passion for quality and a love for the ritual of the morning.
+                </p>
+                <button class="btn-main">Order Now</button>
+            </div>
+            <div class="image-section">
+                <div class="slide"><img src="https://images.unsplash.com/photo-1511920170033-f8396924c348" alt="Coffee"></div>
+                <div class="slide"><img src="https://images.unsplash.com/photo-1504754524776-8f4f37790ca0" alt="Coffee brewing"></div>
+                <div class="slide"><img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085" alt="Coffee cup"></div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Services Section -->
+    <section class="cards">
+        <h2 class="section-title">Our Services</h2>
+        <div class="card-container">
+            <div class="card">
+                <div class="card-bg-img" style="background-image: url('./img/espresso_romano.jpg');">
+                    <div class="card-overlay">
+                        <h2>Premium Coffee</h2>
+                        <a href="./coffee.html" class="explore-btn">Explore →</a>
+                    </div>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-bg-img" style="background-image: url('./img/brewing.png');">
+                    <div class="card-overlay">
+                        <h2>Brewing Gear</h2>
+                        <a href="./brewing.html" class="explore-btn">Explore →</a>
+                    </div>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-bg-img" style="background-image: url('./img/workshop.png');">
+                    <div class="card-overlay">
+                        <h2>Workshops</h2>
+                        <a href="./events.html" class="explore-btn">Explore →</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Our Story -->
+    <section class="about-location">
+        <div class="container-split">
+            <div class="story-section">
+                <h2 class="section-title">Our Story</h2>
+                <p>What started as a small roastery in 2024 has grown into a sanctuary for coffee lovers. At <strong>Coffee Haven</strong>, we believe every cup tells a story of heritage, hard work, and the perfect roast.</p>
+                <p>We source our beans directly from farmers to ensure sustainability and quality, bringing the warmth of the community to your table, one pour at a time.</p>
+            </div>
+            <div class="map-section">
+                <h2 class="section-title">Visit Our Studio</h2>
+                <div class="map-container">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1732.2348490332047!2d96.93058131254058!3d25.30509449035769!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x37308f32d0664475%3A0x55b8706b847ce560!2z4YCc4YC94YCt4YCv4YCE4YC64YCf4YCE4YC64YC44YCB4YC84YCa4YC6ICgg4YCQ4YCt4YCZ4YC64YCV4YCE4YC64YCc4YCa4YC6ICk!5e0!3m2!1sen!2smm!4v1777050107294!5m2!1sen!2smm" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="main-footer">
+        <div class="footer-container">
+            <div class="footer-section">
+                <h3>Contact Us</h3>
+                <p>📍 123 Coffee Lane, Yangon</p>
+                <p>📞 +95 9 123 456 789</p>
+                <p>✉️ hello@coffeehaven.com</p>
+            </div>
+            <div class="footer-section">
+                <h3>Community Reviews</h3>
+                <div class="review-snippet">
+                    <p>"Best beans in the city! The atmosphere is unmatched."</p>
+                    <span>Happy Customer</span>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h3>Join the Club</h3>
+                <p>Get "Premium Member" status by subscribing today!</p>
+                <form class="subscribe-form" id="footerSubscribe">
+                    <input type="email" id="subscriberEmail" placeholder="Your Email Address" required>
+                    <button type="submit" class="btn-subscribe">Subscribe Now</button>
+                </form>
+                <div id="subscriptionReply" class="reply-box" style="display: none;">
+                    <p>✨ Welcome to the club!</p>
+                </div>
+                <p class="promo-text">Enjoy exclusive discounts and early access to events.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Follow Us</h3>
+                <div id="social-feed">
+                    <!-- Social Media Plugin: Simple Instagram Feed -->
+                    <iframe src="https://www.instagram.com/p/Cxample/embed/" width="600" height="450" style="border:none;" overflow="hidden" background:"transparent" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 Coffee Haven | Designed for Academic Project</p>
+        </div>
+    </footer>
+
+    <!-- Modal -->
+    <div class="modal" id="popup">
+        <div class="modal-content">
+            <h2>Get 10% Off ☕</h2>
+            <p>Enter your email to receive a discount</p>
+            <input type="email" id="emailInput" placeholder="Your email address">
+            <p id="error-msg" style="color: #d32f2f; font-size: 0.8rem; margin-top: -15px; display: none;">
+                Invalid email address. Please try again.
+            </p>
+            <button onclick="validateAndSubmit()">Submit</button>
+            <p onclick="closeHomeModal()" style="cursor:pointer; text-decoration:underline; font-size:12px; margin-top:15px; color:#8d6e63;">Maybe later</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
